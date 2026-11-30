@@ -43,6 +43,7 @@ namespace MaxTemp
             var dialog = new OpenFileDialog() { Filter = "CSV-Dateien (*.csv)|*.csv|Alle Dateien (*.*)|*.*" };
             if (dialog.ShowDialog() != true) return;
 
+            int ignoredLines = 0;
             List<TempDataPoint> tempDataPoints = new List<TempDataPoint>();
 
             // Datei wird automatisch wieder Freigegeben.
@@ -50,14 +51,29 @@ namespace MaxTemp
             {
                 while (!reader.EndOfStream)
                 {
-                    string line = reader.ReadLine();
-                    string[] lineSplitted = line.Split(',');
+                    try
+                    {
+                        string line = reader.ReadLine();
 
-                    var location = lineSplitted[0];
-                    var date = DateTime.ParseExact(lineSplitted[1], "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
-                    var value = double.Parse(lineSplitted[2], CultureInfo.InvariantCulture);
+                        if (string.IsNullOrWhiteSpace(line))
+                        {
+                            ignoredLines++;
+                            continue;
+                        }
 
-                    tempDataPoints.Add(new TempDataPoint(location, date, value));
+                        string[] lineSplitted = line.Split(',');
+
+                        var location = lineSplitted[0];
+                        var date = DateTime.ParseExact(lineSplitted[1], "yyyy-MM-dd HH:mm:ss",
+                            CultureInfo.InvariantCulture);
+                        var value = double.Parse(lineSplitted[2], CultureInfo.InvariantCulture);
+
+                        tempDataPoints.Add(new TempDataPoint(location, date, value));
+                    }
+                    catch
+                    {
+                        ignoredLines++;
+                    }
                 }
           
             }
@@ -65,7 +81,9 @@ namespace MaxTemp
             double maxValue = tempDataPoints.Max(t => t.Value);
 
             //Höchstwert auf Oberfläche ausgeben.
-            lblAusgabe.Content = maxValue + " Grad ist die höchste Temperatur";
+            lblAusgabe.Content =
+                $"{maxValue} Grad ist die höchste Temperatur\n" +
+                $"{ignoredLines} Zeilen ignoriert";
 
             //MessageBox.Show("Gleich kachelt das Programm...");
             //kommentieren Sie die Exception aus.

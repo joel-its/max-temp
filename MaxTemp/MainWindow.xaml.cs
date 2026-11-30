@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -14,6 +15,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Microsoft.Win32;
+using System.Globalization;
 
 namespace MaxTemp
 {
@@ -36,22 +39,37 @@ namespace MaxTemp
         /// <param name="e"></param>
         private void BtnAuswerten_Click(object sender, RoutedEventArgs e)
         {
-            //Zugriff auf Datei erstellen.
+            //Dialog öffnen um die Datei auszuwählen.
+            var dialog = new OpenFileDialog() { Filter = "CSV-Dateien (*.csv)|*.csv|Alle Dateien (*.*)|*.*" };
+            if (dialog.ShowDialog() != true) return;
 
-            //Anfangswert setzen, um sinnvoll vergleichen zu können.
+            List<TempDataPoint> tempDataPoints = new List<TempDataPoint>();
 
+            // Datei wird automatisch wieder Freigegeben.
+            using (var reader = new StreamReader(dialog.FileName))
+            {
+                while (!reader.EndOfStream)
+                {
+                    string line = reader.ReadLine();
+                    string[] lineSplitted = line.Split(',');
 
-            //In einer Schleife die Werte holen und auswerten. Den größten Wert "merken".
+                    var location = lineSplitted[0];
+                    var date = DateTime.ParseExact(lineSplitted[1], "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+                    var value = double.Parse(lineSplitted[2], CultureInfo.InvariantCulture);
 
+                    tempDataPoints.Add(new TempDataPoint(location, date, value));
+                }
+          
+            }
 
-            //Datei wieder freigeben.
-
+            double maxValue = tempDataPoints.Max(t => t.Value);
 
             //Höchstwert auf Oberfläche ausgeben.
+            lblAusgabe.Content = maxValue + " Grad ist die höchste Temperatur";
 
-            MessageBox.Show("Gleich kachelt das Programm...");
+            //MessageBox.Show("Gleich kachelt das Programm...");
             //kommentieren Sie die Exception aus.
-            throw new Exception("peng");
+            //throw new Exception("peng");
         }
     }
 }

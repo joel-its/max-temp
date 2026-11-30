@@ -48,33 +48,21 @@ namespace MaxTemp
             // Datei wird automatisch wieder Freigegeben.
             using (var reader = new StreamReader(dialog.FileName))
             {
-
                 while (!reader.EndOfStream)
                 {
-                    string line = reader.ReadLineAsync().Result;
+                    string line = reader.ReadLine();
                     string[] lineSplitted = line.Split(',');
 
                     var location = lineSplitted[0];
-                    var date = DateTime.Parse(lineSplitted[1]);
-                    var value = lineSplitted[2];
+                    var date = DateTime.ParseExact(lineSplitted[1], "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+                    var value = double.Parse(lineSplitted[2], CultureInfo.InvariantCulture);
 
                     tempDataPoints.Add(new TempDataPoint(location, date, value));
                 }
           
             }
 
-            //Anfangswert setzen, um sinnvoll vergleichen zu können.
-            double maxValue = double.MinValue;
-
-
-            //In einer Schleife die Werte holen und auswerten. Den größten Wert "merken".
-            foreach (TempDataPoint temp in tempDataPoints)
-            {
-                if (double.Parse(temp.Value, CultureInfo.InvariantCulture) > maxValue)
-                {
-                    maxValue = double.Parse(temp.Value, CultureInfo.InvariantCulture);
-                }
-            }
+            double maxValue = tempDataPoints.Max(t => t.Value);
 
             //Höchstwert auf Oberfläche ausgeben.
             lblAusgabe.Content = maxValue + " Grad ist die höchste Temperatur";

@@ -6,9 +6,9 @@ namespace MaxTemp
     {
         public string Location { get; set; }
         public DateTime Date { get; set; }
-        public string Value { get; set; }
+        public double Value { get; set; }
 
-        public TempDataPoint(string location, DateTime date, string value)
+        public TempDataPoint(string location, DateTime date, double value)
         {
             Location = location;
             Date = date;

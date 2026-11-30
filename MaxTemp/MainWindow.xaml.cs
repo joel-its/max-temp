@@ -16,6 +16,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Microsoft.Win32;
+using System.Globalization;
 
 namespace MaxTemp
 {
@@ -63,16 +64,24 @@ namespace MaxTemp
             }
 
             //Anfangswert setzen, um sinnvoll vergleichen zu können.
+            double maxValue = double.MinValue;
 
 
             //In einer Schleife die Werte holen und auswerten. Den größten Wert "merken".
-
+            foreach (TempDataPoint temp in tempDataPoints)
+            {
+                if (double.Parse(temp.Value, CultureInfo.InvariantCulture) > maxValue)
+                {
+                    maxValue = double.Parse(temp.Value, CultureInfo.InvariantCulture);
+                }
+            }
 
             //Höchstwert auf Oberfläche ausgeben.
+            lblAusgabe.Content = maxValue + " Grad ist die höchste Temperatur";
 
-            MessageBox.Show("Gleich kachelt das Programm...");
+            //MessageBox.Show("Gleich kachelt das Programm...");
             //kommentieren Sie die Exception aus.
-            throw new Exception("peng");
+            //throw new Exception("peng");
         }
     }
 }

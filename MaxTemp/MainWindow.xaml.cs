@@ -59,14 +59,7 @@ namespace MaxTemp
 
                     tempDataPoints.Add(new TempDataPoint(location, date, value));
                 }
-
           
-            }
-
-            foreach(var tempDataPoint in tempDataPoints)
-            {
-                Console.WriteLine($"Location: {tempDataPoint.Location}, Date: {tempDataPoint.Date}, Value: {tempDataPoint.Value}");
-                Console.WriteLine(tempDataPoints.Count);
             }
 
             //Anfangswert setzen, um sinnvoll vergleichen zu können.

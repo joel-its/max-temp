@@ -66,7 +66,7 @@ namespace MaxTemp
                         var location = lineSplitted[0];
                         var date = DateTime.ParseExact(lineSplitted[1], "yyyy-MM-dd HH:mm:ss",
                             CultureInfo.InvariantCulture);
-                        var value = double.Parse(lineSplitted[2], CultureInfo.InvariantCulture);
+                        var value = double.Parse(lineSplitted[2].Replace(',', '.'), CultureInfo.InvariantCulture);
 
                         tempDataPoints.Add(new TempDataPoint(location, date, value));
                     }

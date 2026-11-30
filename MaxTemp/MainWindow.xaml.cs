@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -41,10 +42,31 @@ namespace MaxTemp
             var dialog = new OpenFileDialog() { Filter = "CSV-Dateien (*.csv)|*.csv|Alle Dateien (*.*)|*.*" };
             if (dialog.ShowDialog() != true) return;
 
+            List<TempDataPoint> tempDataPoints = new List<TempDataPoint>();
+
             // Datei wird automatisch wieder Freigegeben.
             using (var reader = new StreamReader(dialog.FileName))
             {
-                
+
+                while (!reader.EndOfStream)
+                {
+                    string line = reader.ReadLineAsync().Result;
+                    string[] lineSplitted = line.Split(',');
+
+                    var location = lineSplitted[0];
+                    var date = DateTime.Parse(lineSplitted[1]);
+                    var value = lineSplitted[2];
+
+                    tempDataPoints.Add(new TempDataPoint(location, date, value));
+                }
+
+          
+            }
+
+            foreach(var tempDataPoint in tempDataPoints)
+            {
+                Console.WriteLine($"Location: {tempDataPoint.Location}, Date: {tempDataPoint.Date}, Value: {tempDataPoint.Value}");
+                Console.WriteLine(tempDataPoints.Count);
             }
 
             //Anfangswert setzen, um sinnvoll vergleichen zu können.

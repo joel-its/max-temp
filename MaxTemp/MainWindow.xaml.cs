@@ -1,57 +1,57 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
+using MaxTemp.Services;
+using Microsoft.Win32;
 
 namespace MaxTemp
 {
     /// <summary>
-    /// Interaktionslogik für MainWindow.xaml
+    /// Main application window.
+    /// Handles user interaction and displays the analysis result.
     /// </summary>
     public partial class MainWindow : Window
     {
+        /// <summary>
+        /// Creates and initializes the main window.
+        /// </summary>
         public MainWindow()
         {
             InitializeComponent();
         }
 
         /// <summary>
-        /// Diese Routine (EventHandler des Buttons Auswerten) liest die Werte
-        /// zeilenweise aus der Datei temps.csv aus, merkt sich den höchsten Wert
-        /// und gibt diesen auf der Oberfläche aus.
+        /// Opens a file dialog, reads temperature data from the selected CSV file
+        /// and displays the highest recorded temperature together with
+        /// its location and timestamp.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">The button that triggered the event.</param>
+        /// <param name="e">Event data.</param>
         private void BtnAuswerten_Click(object sender, RoutedEventArgs e)
         {
-            //Zugriff auf Datei erstellen.
+            var dialog = new OpenFileDialog();
+            dialog.Filter = "CSV-Dateien (*.csv)|*.csv|Alle Dateien (*.*)|*.*";
+            
+            if (dialog.ShowDialog() != true) return;
 
-            //Anfangswert setzen, um sinnvoll vergleichen zu können.
+            var reader = new TemperatureCsvReader();
+            var result = reader.Read(dialog.FileName);
+            var analyser = new TemperatureAnalyzer();
 
+            var maxPoint = analyser.GetMaximumTemperature(result.DataPoints);
 
-            //In einer Schleife die Werte holen und auswerten. Den größten Wert "merken".
-
-
-            //Datei wieder freigeben.
-
-
-            //Höchstwert auf Oberfläche ausgeben.
-
-            MessageBox.Show("Gleich kachelt das Programm...");
-            //kommentieren Sie die Exception aus.
-            throw new Exception("peng");
+            if (result.DataPoints.Count == 0)
+            {
+                lblAusgabe.Text =
+                    "Es konnten keine gültigen Datensätze eingelesen werden.\n" +
+                    "Ignorierte Zeilen: " + result.IgnoredLines;
+                return;
+            }
+            
+            lblAusgabe.Text =
+                "Höchste gemessene Temperatur\n\n" +
+                "🌡 Temperatur: " + maxPoint.Value + " °C\n" +
+                "📍 Ort: " + maxPoint.Location + "\n" +
+                "📅 Zeitpunkt: " + maxPoint.Date.ToString("dd.MM.yyyy HH:mm:ss") + "\n\n" +
+                "Ignorierte Zeilen: " + result.IgnoredLines;
         }
     }
 }

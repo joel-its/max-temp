@@ -1,31 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Windows;
+﻿using System.Windows;
 using MaxTemp.Services;
 using Microsoft.Win32;
 
 namespace MaxTemp
 {
     /// <summary>
-    /// Interaktionslogik für MainWindow.xaml
+    /// Main application window.
+    /// Handles user interaction and displays the analysis result.
     /// </summary>
     public partial class MainWindow : Window
     {
+        /// <summary>
+        /// Creates and initializes the main window.
+        /// </summary>
         public MainWindow()
         {
             InitializeComponent();
         }
 
         /// <summary>
-        /// Diese Routine (EventHandler des Buttons Auswerten) liest die Werte
-        /// zeilenweise aus der Datei temps.csv aus, merkt sich den höchsten Wert
-        /// und gibt diesen auf der Oberfläche aus.
+        /// Opens a file dialog, reads temperature data from the selected CSV file
+        /// and displays the highest recorded temperature together with
+        /// its location and timestamp.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">The button that triggered the event.</param>
+        /// <param name="e">Event data.</param>
         private void BtnAuswerten_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new OpenFileDialog();

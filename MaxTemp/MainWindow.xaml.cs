@@ -37,9 +37,15 @@ namespace MaxTemp
             var result = reader.Read(dialog.FileName);
             var analyser = new TemperatureAnalyzer();
 
-            var maxPoint = result.DataPoints
-                .OrderByDescending(x => x.Value)
-                .First();
+            var maxPoint = analyser.GetMaximumTemperature(result.DataPoints);
+
+            if (result.DataPoints.Count == 0)
+            {
+                lblAusgabe.Text =
+                    "Es konnten keine gültigen Datensätze eingelesen werden.\n" +
+                    "Ignorierte Zeilen: " + result.IgnoredLines;
+                return;
+            }
             
             lblAusgabe.Text =
                 "Höchste gemessene Temperatur\n\n" +

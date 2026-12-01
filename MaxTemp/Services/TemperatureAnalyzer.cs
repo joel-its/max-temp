@@ -6,12 +6,12 @@ namespace MaxTemp.Services
 {
     public class TemperatureAnalyzer
     {
-        public double GetMaximumTemperature(List<TempDataPoint> dataPoints)
+        public TempDataPoint GetMaximumTemperature(List<TempDataPoint> dataPoints)
         {
-            if (dataPoints == null) return 0;
-            if (dataPoints.Count == 0) return 0;
+            if (dataPoints == null) return null;
+            if (dataPoints.Count == 0) return null;
 
-            return dataPoints.Max(x => x.Value);
+            return dataPoints.OrderByDescending(x => x.Value).First();
         }
     }
 }

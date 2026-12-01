@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace MaxTemp
+namespace MaxTemp.Models
 {
     public class TempDataPoint
     {

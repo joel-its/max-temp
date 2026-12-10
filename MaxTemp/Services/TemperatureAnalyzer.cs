@@ -23,10 +23,18 @@ namespace MaxTemp.Services
 
             return dataPoints.OrderByDescending(x => x.Value).First();
         }
+
+        public TempDataPoint GetMinimumTemperature(List<TempDataPoint> dataPoints)
+        {
+            if (dataPoints == null) return null;
+            if (dataPoints.Count == 0) return null;
+            
+            return dataPoints.OrderBy(x => x.Value).First();
+        }
+
         public double GetAverageTemperature(List<TempDataPoint> dataPoints)
         {
-            if (dataPoints == null || dataPoints.Count == 0)
-                return 0;
+            if (dataPoints == null || dataPoints.Count == 0) return 0;
 
             return dataPoints.Average(x => x.Value);
         }

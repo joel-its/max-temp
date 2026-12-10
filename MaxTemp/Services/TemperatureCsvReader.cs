@@ -61,22 +61,29 @@ namespace MaxTemp.Services
         /// otherwise, null.
         /// </param>
         /// <returns>True if the line could be parsed successfully; otherwise, false.</returns>
+
         private bool TryParseDataPoint(string line, out TempDataPoint dataPoint)
         {
             dataPoint = null;
-            
+
             if (string.IsNullOrEmpty(line)) return false;
+
             string[] parts = line.Split(',');
-            
-            if (parts.Length != 3) return false;
+
+            if (parts.Length != 3 && parts.Length != 4) return false;
+
             string location = parts[0];
 
             DateTime date;
             if (!TryParseDate(parts[1], out date)) return false;
-            
+
+            string temperatureString = parts.Length == 4
+                ? parts[2] + "." + parts[3]
+                : parts[2];
+
             double value;
-            if (!TryParseTemperature(parts[2], out value)) return false;
-            
+            if (!TryParseTemperature(temperatureString, out value)) return false;
+
             dataPoint = new TempDataPoint(
                 location,
                 date,
@@ -84,7 +91,6 @@ namespace MaxTemp.Services
 
             return true;
         }
-
         /// <summary>
         /// Attempts to parse a date value using the expected CSV date format.
         /// </summary>

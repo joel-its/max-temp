@@ -51,17 +51,15 @@ namespace MaxTemp
             
             lblAusgabe.Text =
                 "Höchste gemessene Temperatur\n" +
-                "🌡 Temperatur: " + maxPoint.Value + " °C\n" +
-                "📍 Sensor: " + maxPoint.Location + "\n" +
-                "📅 Zeitpunkt: " + maxPoint.Date.ToString("dd.MM.yyyy HH:mm:ss") +
-                "\n\n" +
+                $"🌡 Temperatur: {maxPoint.Value} °C\n" +
+                $"📍 Sensor: {maxPoint.Location}\n" +
+                $"📅 Zeitpunkt: {maxPoint.Date.ToString("dd.MM.yyyy HH:mm:ss")}\n\n" +
                 "Niedrigste gemessene Temperatur\n" +
-                "🌡 Temperatur: " + minPoint.Value + " °C\n" +
-                "📍 Sensor: " + minPoint.Location + "\n" +
-                "📅 Zeitpunkt: " + minPoint.Date.ToString("dd.MM.yyyy HH:mm:ss") +
-                "\n\n" +
-                "Durchschnittliche Temperatur: " + averageTemperature + " °C\n" +
-                "Ignorierte Zeilen: " + result.IgnoredLines;
+                $"🌡 Temperatur: {minPoint.Value} °C\n" +
+                $"📍 Sensor: {minPoint.Location}\n" +
+                $"📅 Zeitpunkt: {minPoint.Date.ToString("dd.MM.yyyy HH:mm:ss")}\n\n" +
+                $"Durchschnittliche Temperatur: {averageTemperature} °C\n" +
+                $"Ignorierte Zeilen: {result.IgnoredLines}";
         }
     }
 }

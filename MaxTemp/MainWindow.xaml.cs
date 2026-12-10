@@ -49,7 +49,7 @@ namespace MaxTemp
             lblAusgabe.Text =
                 "Höchste gemessene Temperatur\n\n" +
                 "🌡 Temperatur: " + maxPoint.Value + " °C\n" +
-                "📍 Ort: " + maxPoint.Location + "\n" +
+                "📍 Sensor: " + maxPoint.Location + "\n" +
                 "📅 Zeitpunkt: " + maxPoint.Date.ToString("dd.MM.yyyy HH:mm:ss") + "\n\n" +
                 "Ignorierte Zeilen: " + result.IgnoredLines;
         }

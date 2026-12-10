@@ -31,5 +31,12 @@ namespace MaxTemp.Services
             
             return dataPoints.OrderBy(x => x.Value).First();
         }
+
+        public double GetAverageTemperature(List<TempDataPoint> dataPoints)
+        {
+            if (dataPoints == null || dataPoints.Count == 0) return 0;
+
+            return dataPoints.Average(x => x.Value);
+        }
     }
 }

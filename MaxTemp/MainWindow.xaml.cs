@@ -37,6 +37,7 @@ namespace MaxTemp
             var analyser = new TemperatureAnalyzer();
 
             var maxPoint = analyser.GetMaximumTemperature(result.DataPoints);
+            var minPoint = analyser.GetMinimumTemperature(result.DataPoints);
 
             if (result.DataPoints.Count == 0)
             {
@@ -50,7 +51,10 @@ namespace MaxTemp
                 "Höchste gemessene Temperatur\n\n" +
                 "🌡 Temperatur: " + maxPoint.Value + " °C\n" +
                 "📍 Sensor: " + maxPoint.Location + "\n" +
-                "📅 Zeitpunkt: " + maxPoint.Date.ToString("dd.MM.yyyy HH:mm:ss") + "\n\n" +
+                "📅 Zeitpunkt: " + maxPoint.Date.ToString("dd.MM.yyyy HH:mm:ss") +
+                "Niedrigste gemessene Temperatur\n\n" +
+                "🌡 Temperatur: " + minPoint.Value + " °C\n" +
+                "\n\n" +
                 "Ignorierte Zeilen: " + result.IgnoredLines;
         }
     }

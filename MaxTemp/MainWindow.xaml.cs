@@ -38,6 +38,8 @@ namespace MaxTemp
 
             var maxPoint = analyser.GetMaximumTemperature(result.DataPoints);
 
+            var averageTemperature = analyser.GetAverageTemperature(result.DataPoints).ToString("F1");
+
             if (result.DataPoints.Count == 0)
             {
                 lblAusgabe.Text =
@@ -51,7 +53,8 @@ namespace MaxTemp
                 "🌡 Temperatur: " + maxPoint.Value + " °C\n" +
                 "📍 Ort: " + maxPoint.Location + "\n" +
                 "📅 Zeitpunkt: " + maxPoint.Date.ToString("dd.MM.yyyy HH:mm:ss") + "\n\n" +
-                "Ignorierte Zeilen: " + result.IgnoredLines;
+                "Ignorierte Zeilen: " + result.IgnoredLines + "\n" +
+                "Durchschnittliche Temperatur: " + averageTemperature + " °C\n";
         }
     }
 }
